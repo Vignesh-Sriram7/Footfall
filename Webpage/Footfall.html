@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ESP32-S3 Security Command Center & Digital Twin</title>
+    <title>ESP32-S3 Intrusion Security</title>
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- FontAwesome Icons -->
@@ -113,7 +113,7 @@
                     <h1 class="font-bold text-lg text-white flex items-center gap-2">
                         Intrusion-Detection <span class="text-xs font-mono font-normal px-2 py-0.5 rounded bg-cyber-accent/10 text-cyber-accent border border-cyber-accent/20"></span>
                     </h1>
-                    <p class="text-xs text-cyber-dim font-mono">ESP32-S3 BOUNDARY INTRUSION COMMAND CENTER</p>
+                    <p class="text-xs text-cyber-dim font-mono">ESP32-S3 Intrusion Monitoring</p>
                 </div>
             </div>
 
@@ -168,10 +168,10 @@
             <div class="glass-panel rounded-2xl p-5 border border-cyber-border relative overflow-hidden">
                 <div class="flex items-center justify-between mb-4">
                     <h2 class="text-sm font-semibold uppercase tracking-wider text-slate-200 flex items-center gap-2">
-                        <i class="fa-solid fa-vr-cardboard text-cyber-accent"></i>
-                        ESP32-S3 Hardware Twin
+                        <i class="fa-solid fa-microchip"></i>
+                        System
                     </h2>
-                    <span class="text-xs font-mono text-cyber-dim">3D Visualizer</span>
+                    
                 </div>
 
                 <!-- Digital Twin ESP32-S3 Canvas / Visual Block -->
@@ -179,8 +179,8 @@
                     <!-- Circuit Board Background Representation -->
                     <div class="w-full max-w-[280px] bg-emerald-950/60 border-2 border-emerald-500/40 rounded-lg p-3 relative shadow-inner">
                         <div class="text-[10px] font-mono text-emerald-400/80 mb-2 flex justify-between">
-                            <span>ESP32-S3-WROOM-1</span>
-                            <span>GPIO 48 RGB</span>
+                            <span>ESP32-S3</span>
+                            
                         </div>
 
                         <!-- Microcontroller Core Chip -->
@@ -190,7 +190,7 @@
 
                             <!-- Onboard NeoPixel LED Visual -->
                             <div class="mt-3 flex items-center justify-center gap-2">
-                                <span class="text-[10px] text-zinc-400 font-mono">RGB LED:</span>
+                                <span class="text-[10px] text-zinc-400 font-mono">Detector:</span>
                                 <div id="neoPixelLed" class="w-6 h-6 rounded-full bg-zinc-700 border-2 border-zinc-500 transition-all duration-150 flex items-center justify-center">
                                     <div id="neoPixelInner" class="w-2 h-2 rounded-full bg-zinc-900"></div>
                                 </div>
@@ -201,45 +201,13 @@
                         <div class="grid grid-cols-2 gap-2 mt-3 text-[10px] font-mono">
                             <div class="bg-slate-900/90 border border-cyan-500/30 rounded p-1.5 text-center">
                                 <i class="fa-solid fa-radar text-cyber-accent"></i> HC-SR04
-                                <div id="twinDistanceVal" class="text-white font-bold mt-0.5">150.0 cm</div>
                             </div>
                             <div class="bg-slate-900/90 border border-purple-500/30 rounded p-1.5 text-center">
                                 <i class="fa-solid fa-arrows-spin text-purple-400"></i> MPU6050
-                                <div id="twinMpuVal" class="text-white font-bold mt-0.5">0.02 G</div>
                             </div>
                         </div>
                     </div>
                 </div>
-
-                <!-- Hardware Interactive Sliders & Triggers -->
-                <div class="mt-5 space-y-4">
-                    <!-- Ultrasonic Distance Control -->
-                    <div>
-                        <div class="flex justify-between text-xs font-mono mb-1">
-                            <span class="text-slate-300"><i class="fa-solid fa-ruler-horizontal text-cyber-accent mr-1"></i> Proximity (HC-SR04):</span>
-                            <span id="sliderDistanceVal" class="text-cyber-accent font-bold">150 cm</span>
-                        </div>
-                        <input id="distanceSlider" type="range" min="2" max="200" value="150" class="w-full accent-cyber-accent bg-slate-800 rounded-lg h-2 cursor-pointer" oninput="updateSimDistance(this.value)">
-                        <div class="flex justify-between text-[10px] text-cyber-dim font-mono mt-0.5">
-                            <span>2 cm (Near)</span>
-                            <span class="text-cyber-alert">Threshold: &lt;30cm</span>
-                            <span>200 cm (Far)</span>
-                        </div>
-                    </div>
-
-                    <!-- MPU6050 Accelerometer Control -->
-                    <div>
-                        <div class="flex justify-between text-xs font-mono mb-1">
-                            <span class="text-slate-300"><i class="fa-solid fa-arrows-up-down-left-right text-purple-400 mr-1"></i> Motion Deviation (MPU):</span>
-                            <span id="sliderMpuVal" class="text-purple-400 font-bold">0.02 G</span>
-                        </div>
-                        <input id="mpuSlider" type="range" min="0" max="200" value="2" class="w-full accent-purple-400 bg-slate-800 rounded-lg h-2 cursor-pointer" oninput="updateSimMpu(this.value / 100)">
-                        <div class="flex justify-between text-[10px] text-cyber-dim font-mono mt-0.5">
-                            <span>0.0 G (Still)</span>
-                            <span class="text-cyber-alert">Threshold: &gt;0.45G</span>
-                            <span>2.0 G (Shock)</span>
-                        </div>
-                    </div>
 
                     <!-- Simulator Action Buttons -->
                     <div class="grid grid-cols-2 gap-2 pt-2">
@@ -306,24 +274,6 @@
                         <i class="fa-solid fa-bell-slash"></i>
                         Reset Alarm
                     </button>
-                </div>
-
-                <!-- Live Parameter Sliders -->
-                <div class="mt-4 pt-4 border-t border-cyber-border/60 grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs font-mono">
-                    <div>
-                        <label class="text-slate-400 block mb-1">Distance Threshold:</label>
-                        <div class="flex items-center gap-2">
-                            <input id="threshDistInput" type="number" value="30" min="5" max="100" class="w-full bg-slate-900 border border-cyber-border rounded px-2 py-1 text-white font-bold" onchange="updateThresholds()">
-                            <span class="text-cyber-dim">cm</span>
-                        </div>
-                    </div>
-                    <div>
-                        <label class="text-slate-400 block mb-1">Motion Threshold:</label>
-                        <div class="flex items-center gap-2">
-                            <input id="threshMpuInput" type="number" value="0.45" step="0.05" min="0.1" max="2.0" class="w-full bg-slate-900 border border-cyber-border rounded px-2 py-1 text-white font-bold" onchange="updateThresholds()">
-                            <span class="text-cyber-dim">G</span>
-                        </div>
-                    </div>
                 </div>
             </div>
 
@@ -602,15 +552,23 @@
 
         function updateSimDistance(val) {
             state.sensorData.distance = parseFloat(val);
-            document.getElementById('sliderDistanceVal').innerText = `${state.sensorData.distance.toFixed(1)} cm`;
-            document.getElementById('twinDistanceVal').innerText = `${state.sensorData.distance.toFixed(1)} cm`;
+
+            const display = document.getElementById('twinDistanceVal');
+            if (display) {
+                display.innerText = `${state.sensorData.distance.toFixed(1)} cm`;
+            }
+
             evaluateSensors();
         }
 
         function updateSimMpu(val) {
             state.sensorData.mpuG = parseFloat(val);
-            document.getElementById('sliderMpuVal').innerText = `${state.sensorData.mpuG.toFixed(2)} G`;
-            document.getElementById('twinMpuVal').innerText = `${state.sensorData.mpuG.toFixed(2)} G`;
+
+            const display = document.getElementById('twinMpuVal');
+            if (display) {
+                display.innerText = `${state.sensorData.mpuG.toFixed(2)} G`;
+            }
+
             evaluateSensors();
         }
 
@@ -618,56 +576,55 @@
         function triggerSimulatedIntrusion() {
             updateSimDistance(12);
             updateSimMpu(0.85);
-            document.getElementById('distanceSlider').value = 12;
-            document.getElementById('mpuSlider').value = 85;
+            
             showToast("Simulated Dual Intrusion Triggered!", "alert");
         }
 
         function triggerSimulatedProximity() {
             updateSimDistance(15);
-            document.getElementById('distanceSlider').value = 15;
+           
             showToast("Proximity Triggered (<30cm)", "warning");
         }
 
         function triggerSimulatedMotion() {
             updateSimMpu(0.90);
-            document.getElementById('mpuSlider').value = 90;
+            
             showToast("Motion Spike Triggered (>0.45G)", "warning");
         }
 
-        /* Core Sensor Logic Evaluation */
-        function evaluateSensors() {
-            const nearObject = state.sensorData.distance < state.thresholds.distance;
-            const moving = state.sensorData.mpuG > state.thresholds.mpu;
-            const now = Date.now();
+        /* ================= SENSOR + SECURITY STATE ================= */
+        function evaluateSensors(source = "ESP32-S3 / Twin") {
+            const distance = Number(state.sensorData.distance);
+            const mpuG = Number(state.sensorData.mpuG);
+            const validDistance = Number.isFinite(distance) && distance >= 0;
+            const nearObject = validDistance && distance < state.thresholds.distance;
+            const moving = Number.isFinite(mpuG) && mpuG > state.thresholds.mpu;
 
-            // Update Radar Dot position
-            updateRadarView(state.sensorData.distance, nearObject);
+            // Always render the latest measured distance, including while disarmed.
+            updateRadarView(validDistance ? distance : null, nearObject);
 
-            // Spatial-mechanical fusion check: both conditions must be met
+            // Disarming is a hard inhibit: sensor readings continue, detection does not.
+            if (!state.isArmed) return;
+
             if (nearObject && moving) {
-                if (state.isArmed && (now - state.lastAlertTime >= state.thresholds.cooldown)) {
+                const now = Date.now();
+                if (now - state.lastAlertTime >= state.thresholds.cooldown) {
                     state.lastAlertTime = now;
-                    triggerAlarm("INTRUSION DETECTED! (Proximity + Motion)");
+                    triggerAlarm("INTRUSION DETECTED! (Proximity + Motion)", source);
                 }
             }
         }
 
         function triggerAlarm(message, source = "ESP32-S3 / Twin") {
+            // Protect every alarm entry point, including cloud alert feeds.
+            if (!state.isArmed) return;
+
             state.alertsCount++;
             document.getElementById('totalAlertsCount').innerText = state.alertsCount;
-
-            // Flash NeoPixel LED & Play Audio Siren
             triggerNeoPixelFlash();
             playAlarmChime();
-
-            // Set UI Status to Alarm
             setSystemStatus("ALARM", message);
-
-            // Add to Log Stream
             addLogEntry(source, message, "CRITICAL");
-
-            // Toast Alert
             showToast(`🚨 ${message}`, "alert");
         }
 
@@ -676,13 +633,15 @@
             const pill = document.getElementById('statusPill');
             const text = document.getElementById('statusPillText');
 
-            if (status === "ALARM") {
+            if (status === "ALARM" && state.isArmed) {
                 pill.className = "flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-mono font-semibold bg-cyber-alert/20 text-cyber-alert border border-cyber-alert/50 glow-alert";
                 text.innerText = customMsg || "INTRUSION DETECTED!";
-            } else if (status === "ARMED") {
+            } else if (state.isArmed) {
+                state.status = "ARMED";
                 pill.className = "flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-mono font-semibold bg-cyber-success/10 text-cyber-success border border-cyber-success/30";
                 text.innerText = "SYSTEM ARMED";
             } else {
+                state.status = "DISARMED";
                 pill.className = "flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-mono font-semibold bg-slate-800 text-slate-400 border border-slate-700";
                 text.innerText = "SYSTEM DISARMED";
             }
@@ -702,52 +661,71 @@
                 icon.className = "fa-solid fa-lock";
                 btnText.innerText = "DISARM SYSTEM";
                 showToast("System Armed & Monitoring Boundary", "info");
+                evaluateSensors(); // Immediately evaluate current readings on re-arm.
             } else {
+                // Clear any active alarm indication immediately; incoming events are inhibited.
                 setSystemStatus("DISARMED");
                 btn.className = "py-3 px-4 rounded-xl bg-slate-800 border border-slate-700 hover:bg-slate-700 text-slate-300 font-bold text-xs uppercase tracking-wider transition-all flex items-center justify-center gap-2";
                 icon.className = "fa-solid fa-lock-open";
                 btnText.innerText = "ARM SYSTEM";
-                showToast("System Disarmed", "warning");
+                showToast("System Disarmed — intrusion detection disabled", "warning");
             }
         }
 
         function resetAlarmState() {
             playClickChime();
-            if (state.isArmed) {
-                setSystemStatus("ARMED");
-            } else {
-                setSystemStatus("DISARMED");
+            setSystemStatus(state.isArmed ? "ARMED" : "DISARMED");
+            // Reset the simulator only; live sensor values continue to arrive.
+            if (state.mode === "SIMULATOR") {
+                updateSimDistance(150);
+                updateSimMpu(0.02);
+               
             }
-            // Reset sliders to idle state
-            updateSimDistance(150);
-            updateSimMpu(0.02);
-            document.getElementById('distanceSlider').value = 150;
-            document.getElementById('mpuSlider').value = 2;
-            showToast("Alarm Reset to Normal", "info");
+            showToast("Alarm Reset", "info");
         }
 
         function updateThresholds() {
             state.thresholds.distance = parseFloat(document.getElementById('threshDistInput').value) || 30;
             state.thresholds.mpu = parseFloat(document.getElementById('threshMpuInput').value) || 0.45;
             showToast(`Thresholds Updated: ${state.thresholds.distance}cm / ${state.thresholds.mpu}G`, "info");
+            evaluateSensors();
         }
 
-        /* Radar Target Positioning Animation */
+        /* Radar target uses the actual measured distance (0–200 cm).
+           Distance controls radius; bearing is fixed because no angle is supplied. */
         function updateRadarView(distanceCm, isNear) {
             const dot = document.getElementById('radarTargetDot');
             const statusText = document.getElementById('radarStatusText');
             if (!dot || !statusText) return;
 
+            const distance = Number(distanceCm);
+            if (!Number.isFinite(distance) || distance < 0) {
+                dot.style.opacity = '0';
+                statusText.innerText = 'NO DATA';
+                statusText.className = 'text-[10px] font-mono text-cyber-dim';
+                return;
+            }
+
+            const maxRangeCm = 200;
+            const radius = Math.max(0, Math.min(46, (distance / maxRangeCm) * 46));
+            // Fixed 45-degree bearing because telemetry provides distance only
+            const angle = Math.PI / 4;
+
+            const x = 50 + radius * Math.cos(angle);
+            const y = 50 - radius * Math.sin(angle);
+
+            dot.style.left = `${x}%`;
+            dot.style.top = `${y}%`;
+            dot.style.transform = 'translate(-50%, -50%)';
+            dot.style.opacity = '1';
+
             if (isNear) {
-                const pct = Math.max(10, Math.min(85, (distanceCm / 30) * 85));
-                dot.style.top = `${50 - pct/2}%`;
-                dot.style.left = `${50 + pct/2}%`;
-                dot.style.opacity = '1';
-                statusText.innerText = 'TARGET DETECTED';
+                dot.style.backgroundColor = '#ff0055';
+                statusText.innerText = `TARGET: ${distanceCm.toFixed(1)} cm`;
                 statusText.className = 'text-[10px] font-mono text-cyber-alert font-bold';
             } else {
-                dot.style.opacity = '0';
-                statusText.innerText = 'CLEAR';
+                dot.style.backgroundColor = '#00f3ff';
+                statusText.innerText = `DISTANCE: ${distanceCm.toFixed(1)} cm`;
                 statusText.className = 'text-[10px] font-mono text-cyber-success';
             }
         }
@@ -807,13 +785,6 @@
             for (let y = 0; y < h; y += 25) {
                 ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke();
             }
-
-            // Red Threshold Line
-            const threshY = h - ((thresholdVal - minVal) / (maxVal - minVal)) * h;
-            ctx.strokeStyle = '#ff0055';
-            ctx.setLineDash([4, 4]);
-            ctx.beginPath(); ctx.moveTo(0, threshY); ctx.lineTo(w, threshY); ctx.stroke();
-            ctx.setLineDash([]);
 
             // Data Path
             ctx.strokeStyle = color;
@@ -1011,20 +982,29 @@
 
                 // Check if our required telemetry keys exist in the object
                 if (telemetry.distance !== undefined && telemetry.mpu !== undefined) {
-                    // Update live global state for charts & digital twin
+                    // Update live values and refresh radar/charts through the common evaluator.
                     state.sensorData.distance = parseFloat(telemetry.distance);
                     state.sensorData.mpuG = parseFloat(telemetry.mpu);
 
-                    // Update UI text readouts on the hardware twin
-                    document.getElementById('twinDistanceVal').innerText = `${state.sensorData.distance.toFixed(1)} cm`;
-                    document.getElementById('twinMpuVal').innerText = `${state.sensorData.mpuG.toFixed(2)} G`;
+                    const distanceValueEl = document.getElementById('twinDistanceVal');
+                    const mpuValueEl = document.getElementById('twinMpuVal');
 
-                    // Evaluate alarm state from JSON status or local thresholds
-                    if (telemetry.status === "ALARM" || (state.sensorData.distance < state.thresholds.distance && state.sensorData.mpuG > state.thresholds.mpu)) {
+                    if (distanceValueEl) {
+                        distanceValueEl.innerText = `${state.sensorData.distance.toFixed(1)} cm`;
+                    }
+
+                    if (mpuValueEl) {
+                        mpuValueEl.innerText = `${state.sensorData.mpuG.toFixed(2)} G`;
+                    }
+
+                    // Updates radar and evaluates intrusion conditions
+                    evaluateSensors(`AIO/${feedName}`);
+
+                    // Explicit cloud ALARM messages are also gated by the armed state.
+                    if (telemetry.status === "ALARM" && state.isArmed) {
                         triggerAlarm("INTRUSION DETECTED (JSON Telemetry)", `AIO/${feedName}`);
                     }
 
-                    // Log success and exit this function successfully
                     addLogEntry(`AIO/${feedName}`, `Telemetry [Dist: ${telemetry.distance}cm, MPU: ${telemetry.mpu}G]`, "INFO");
                     return; 
                 }
