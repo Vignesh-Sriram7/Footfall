@@ -3,7 +3,11 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<<<<<<< HEAD
     <title>ESP32-S3 Intrusion Security</title>
+=======
+    <title>ESP32-S3 Intrusion Detection System</title>
+>>>>>>> 7469bca (Footfall webpage with just the intrusion alert)
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- FontAwesome Icons -->
@@ -80,7 +84,6 @@
             transform-origin: bottom center;
         }
 
-        /* Custom scrollbars */
         ::-webkit-scrollbar {
             width: 6px;
             height: 6px;
@@ -103,7 +106,7 @@
     <header class="border-b border-cyber-border glass-panel sticky top-0 z-40 px-4 py-3">
         <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-4">
             
-            <!-- Brand & Status -->
+            <!-- Brand & Title -->
             <div class="flex items-center gap-3">
                 <div class="relative flex items-center justify-center w-10 h-10 rounded-xl bg-cyber-card border border-cyber-accent/30 text-cyber-accent">
                     <i class="fa-solid fa-shield-halved text-xl"></i>
@@ -111,13 +114,17 @@
                 </div>
                 <div>
                     <h1 class="font-bold text-lg text-white flex items-center gap-2">
+<<<<<<< HEAD
                         Intrusion-Detection <span class="text-xs font-mono font-normal px-2 py-0.5 rounded bg-cyber-accent/10 text-cyber-accent border border-cyber-accent/20"></span>
+=======
+                        INTRUSION DETECTION
+>>>>>>> 7469bca (Footfall webpage with just the intrusion alert)
                     </h1>
                     <p class="text-xs text-cyber-dim font-mono">ESP32-S3 Intrusion Monitoring</p>
                 </div>
             </div>
 
-            <!-- System Indicators -->
+            <!-- System Status Indicators -->
             <div class="flex items-center gap-3 flex-wrap">
                 <!-- System Mode Pill -->
                 <div id="statusPill" class="flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-mono font-semibold bg-cyber-success/10 text-cyber-success border border-cyber-success/30">
@@ -171,12 +178,15 @@
                         <i class="fa-solid fa-microchip"></i>
                         System
                     </h2>
+<<<<<<< HEAD
                     
+=======
+                    <span class="text-xs font-mono text-cyber-dim">Visualizer</span>
+>>>>>>> 7469bca (Footfall webpage with just the intrusion alert)
                 </div>
 
-                <!-- Digital Twin ESP32-S3 Canvas / Visual Block -->
+                <!-- Digital Twin Hardware Canvas -->
                 <div class="relative bg-slate-950 rounded-xl p-4 border border-cyber-border flex flex-col items-center justify-center min-h-[220px]">
-                    <!-- Circuit Board Background Representation -->
                     <div class="w-full max-w-[280px] bg-emerald-950/60 border-2 border-emerald-500/40 rounded-lg p-3 relative shadow-inner">
                         <div class="text-[10px] font-mono text-emerald-400/80 mb-2 flex justify-between">
                             <span>ESP32-S3</span>
@@ -197,7 +207,7 @@
                             </div>
                         </div>
 
-                        <!-- Hardware Sensor Connections -->
+                        <!-- Hardware Sensor Readings -->
                         <div class="grid grid-cols-2 gap-2 mt-3 text-[10px] font-mono">
                             <div class="bg-slate-900/90 border border-cyan-500/30 rounded p-1.5 text-center">
                                 <i class="fa-solid fa-radar text-cyber-accent"></i> HC-SR04
@@ -209,26 +219,37 @@
                     </div>
                 </div>
 
+<<<<<<< HEAD
                     <!-- Simulator Action Buttons -->
                     <div class="grid grid-cols-2 gap-2 pt-2">
+=======
+                <!-- Simulator Action Triggers -->
+                <div class="mt-5 space-y-3">
+                    <div class="text-xs font-mono text-cyber-dim flex justify-between px-1">
+                        <span>C++ Thresholds:</span>
+                        <span class="text-slate-300">&lt;80cm Proximity | &gt;0.20G Motion (&Delta;a_z)</span>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-2">
+>>>>>>> 7469bca (Footfall webpage with just the intrusion alert)
                         <button onclick="triggerSimulatedIntrusion()" class="col-span-2 py-2.5 px-4 rounded-xl bg-gradient-to-r from-cyber-alert to-pink-600 hover:from-pink-600 hover:to-cyber-alert text-white font-bold text-xs uppercase tracking-wider shadow-lg hover:shadow-cyber-alert/40 transition-all flex items-center justify-center gap-2">
                             <i class="fa-solid fa-bolt"></i>
                             Simulate Dual Intrusion
                         </button>
                         <button onclick="triggerSimulatedProximity()" class="py-2 px-3 rounded-xl bg-cyber-card border border-cyber-accent/40 hover:bg-cyber-accent/10 text-cyber-accent text-xs font-mono transition-all">
-                            Distance Spike
+                            Proximity Spike
                         </button>
                         <button onclick="triggerSimulatedMotion()" class="py-2 px-3 rounded-xl bg-cyber-card border border-purple-500/40 hover:bg-purple-500/10 text-purple-400 text-xs font-mono transition-all">
-                            MPU Shake
+                            Motion Spike
                         </button>
                     </div>
                 </div>
             </div>
 
-            <!-- Ultrasonic Radar Sweep Canvas -->
+            <!-- Spatial Detection Radar Sweep -->
             <div class="glass-panel rounded-2xl p-4 border border-cyber-border flex flex-col items-center">
                 <div class="w-full flex justify-between items-center mb-2">
-                    <span class="text-xs font-semibold text-slate-300 uppercase tracking-wider"><i class="fa-solid fa-radar text-cyber-accent mr-1"></i> Spatial Radar View</span>
+                    <span class="text-xs font-semibold text-slate-300 uppercase tracking-wider"><i class="fa-solid fa-radar text-cyber-accent mr-1"></i> Live Spatial Radar View</span>
                     <span id="radarStatusText" class="text-[10px] font-mono text-cyber-success">CLEAR</span>
                 </div>
                 <div class="relative w-full aspect-square max-w-[220px] rounded-full border-2 border-cyber-accent/30 bg-slate-950/80 overflow-hidden flex items-center justify-center">
@@ -239,11 +260,11 @@
                     <div class="absolute w-full h-[1px] bg-cyber-accent/20"></div>
                     <div class="absolute h-full w-[1px] bg-cyber-accent/20"></div>
 
-                    <!-- Radar Sweep Blade -->
+                    <!-- Radar Sweep Line -->
                     <div class="radar-line absolute bottom-1/2 left-1/2 w-1/2 h-1/2 bg-gradient-to-r from-transparent via-cyber-accent/20 to-cyber-accent/60 origin-bottom-left rounded-tl-full"></div>
 
                     <!-- Detected Target Dot -->
-                    <div id="radarTargetDot" class="absolute w-3 h-3 rounded-full bg-cyber-alert shadow-[0_0_10px_#ff0055] transition-all duration-300 opacity-0"></div>
+                    <div id="radarTargetDot" class="absolute w-3 h-3 rounded-full bg-cyber-alert shadow-[0_0_15px_#ff0055] transition-all duration-300 opacity-0"></div>
                 </div>
             </div>
 
@@ -252,14 +273,14 @@
         <!-- ================= CENTER COLUMN: REAL-TIME ANALYTICS & CONTROL (5 Cols) ================= -->
         <section class="lg:col-span-5 flex flex-col gap-6">
 
-            <!-- Master System Control Panel -->
+            <!-- System Control Panel -->
             <div class="glass-panel rounded-2xl p-5 border border-cyber-border">
                 <div class="flex items-center justify-between mb-4">
                     <h2 class="text-sm font-semibold uppercase tracking-wider text-slate-200 flex items-center gap-2">
                         <i class="fa-solid fa-sliders text-cyber-accent"></i>
-                        System Controls & Parameters
+                        System Controls
                     </h2>
-                    <span class="text-xs font-mono text-cyber-dim">Real-time Override</span>
+                    <span class="text-xs font-mono text-cyber-dim">Active State Override</span>
                 </div>
 
                 <div class="grid grid-cols-2 gap-3">
@@ -326,7 +347,6 @@
 
                 <!-- Log Table Stream Container -->
                 <div class="flex-1 overflow-y-auto space-y-2 pr-1 max-h-[380px]" id="logContainer">
-                    <!-- Sample empty state -->
                     <div id="emptyLogState" class="text-center py-12 text-cyber-dim text-xs font-mono">
                         <i class="fa-solid fa-shield-cat text-3xl mb-2 block opacity-40"></i>
                         No boundary alerts recorded yet.
@@ -368,11 +388,16 @@
             <form id="aioForm" onsubmit="saveAioConfig(event)" class="space-y-4 text-xs font-mono">
                 <div>
                     <label class="block text-slate-300 mb-1">AIO Username:</label>
+<<<<<<< HEAD
                     <input id="aioUser" type="text" required placeholder="" class="w-full bg-slate-900 border border-cyber-border rounded-xl p-2.5 text-white focus:border-cyber-accent focus:outline-none">
+=======
+                    <input id="aioUser" type="text" required value="Jaguar46s" class="w-full bg-slate-900 border border-cyber-border rounded-xl p-2.5 text-white focus:border-cyber-accent focus:outline-none">
+>>>>>>> 7469bca (Footfall webpage with just the intrusion alert)
                 </div>
 
                 <div>
                     <label class="block text-slate-300 mb-1">AIO Active Key:</label>
+<<<<<<< HEAD
                     <input id="aioKey" type="password" required placeholder="" class="w-full bg-slate-900 border border-cyber-border rounded-xl p-2.5 text-white focus:border-cyber-accent focus:outline-none">
                 </div>
 
@@ -384,6 +409,14 @@
                 <div>
                     <label class="block text-slate-300 mb-1">Telemetry Feed Key (JSON):</label>
                     <input id="aioTelemetryFeed" type="text" required value="" class="w-full bg-slate-900 border border-cyber-border rounded-xl p-2.5 text-white focus:border-cyber-accent focus:outline-none">
+=======
+                    <input id="aioKey" type="password" required value="aio_SVYd68lWXiJG2uamdvnRQ0nTGpLJ" class="w-full bg-slate-900 border border-cyber-border rounded-xl p-2.5 text-white focus:border-cyber-accent focus:outline-none">
+                </div>
+
+                <div>
+                    <label class="block text-slate-300 mb-1">Feed Key:</label>
+                    <input id="aioFeed" type="text" required value="footfall" class="w-full bg-slate-900 border border-cyber-border rounded-xl p-2.5 text-white focus:border-cyber-accent focus:outline-none">
+>>>>>>> 7469bca (Footfall webpage with just the intrusion alert)
                 </div>
 
                 <div class="pt-2 flex items-center justify-between border-t border-cyber-border">
@@ -411,20 +444,26 @@
             uptimeSeconds: 0,
             alertsCount: 0,
             thresholds: {
-                distance: 30, // cm
-                mpu: 0.45,    // G
+                distance: 80,  // Distance threshold (< 80 cm)
+                mpu: 0.20,     // Motion deviation threshold (> 0.20 G)
                 cooldown: 5000 // ms
             },
             lastAlertTime: 0,
             sensorData: {
-                distance: 150.0,
-                mpuG: 0.02
+                distance: 150.0, // Ambient idle distance (cm)
+                mpuG: 0.02       // Ambient stationary noise (G)
             },
             aioConfig: {
+<<<<<<< HEAD
                 user: "",
                 key: "",
                 alertFeed: "Footfall",
                 telemetryFeed: "SensorTelemetry",
+=======
+                user: "Jaguar46s",
+                key: "aio_SVYd68lWXiJG2uamdvnRQ0nTGpLJ",
+                feed: "footfall",
+>>>>>>> 7469bca (Footfall webpage with just the intrusion alert)
                 pollInterval: null
             },
             logs: [],
@@ -456,8 +495,13 @@
                 const gain = audioCtx.createGain();
 
                 osc.type = 'sawtooth';
+<<<<<<< HEAD
                 osc.frequency.setValueAtTime(880, now); // A5
                 osc.frequency.setValueAtTime(1200, now + 0.15); // Dissonant alert pitch
+=======
+                osc.frequency.setValueAtTime(880, now);
+                osc.frequency.setValueAtTime(1200, now + 0.15);
+>>>>>>> 7469bca (Footfall webpage with just the intrusion alert)
 
                 gain.gain.setValueAtTime(0.2, now);
                 gain.gain.exponentialRampToValueAtTime(0.01, now + 0.4);
@@ -519,12 +563,11 @@
             const inner = document.getElementById('neoPixelInner');
             if (!led || !inner) return;
 
-            // Stop any existing flash loop
             if (flashLedInterval) clearInterval(flashLedInterval);
 
             let flashState = false;
-            let durationLeft = 2000; // 2 seconds duration
-            const toggleRate = 150;  // 150ms toggle speed matching hardware sketch
+            let durationLeft = 2000;
+            const toggleRate = 150;
 
             flashLedInterval = setInterval(() => {
                 flashState = !flashState;
@@ -542,7 +585,6 @@
                 if (durationLeft <= 0) {
                     clearInterval(flashLedInterval);
                     flashLedInterval = null;
-                    // Reset to idle state
                     led.style.backgroundColor = '#3f3f46';
                     led.style.boxShadow = 'none';
                     inner.style.backgroundColor = '#18181b';
@@ -552,35 +594,49 @@
 
         function updateSimDistance(val) {
             state.sensorData.distance = parseFloat(val);
+<<<<<<< HEAD
 
             const display = document.getElementById('twinDistanceVal');
             if (display) {
                 display.innerText = `${state.sensorData.distance.toFixed(1)} cm`;
             }
 
+=======
+            document.getElementById('twinDistanceVal').innerText = `${state.sensorData.distance.toFixed(1)} cm`;
+>>>>>>> 7469bca (Footfall webpage with just the intrusion alert)
             evaluateSensors();
         }
 
         function updateSimMpu(val) {
             state.sensorData.mpuG = parseFloat(val);
+<<<<<<< HEAD
 
             const display = document.getElementById('twinMpuVal');
             if (display) {
                 display.innerText = `${state.sensorData.mpuG.toFixed(2)} G`;
             }
 
+=======
+            document.getElementById('twinMpuVal').innerText = `${state.sensorData.mpuG.toFixed(2)} G`;
+>>>>>>> 7469bca (Footfall webpage with just the intrusion alert)
             evaluateSensors();
         }
 
         /* Preset Simulation Triggers */
         function triggerSimulatedIntrusion() {
+<<<<<<< HEAD
             updateSimDistance(12);
             updateSimMpu(0.85);
             
+=======
+            updateSimDistance(45); // Dropped below <80cm
+            updateSimMpu(0.55);    // Raised above >0.20G
+>>>>>>> 7469bca (Footfall webpage with just the intrusion alert)
             showToast("Simulated Dual Intrusion Triggered!", "alert");
         }
 
         function triggerSimulatedProximity() {
+<<<<<<< HEAD
             updateSimDistance(15);
            
             showToast("Proximity Triggered (<30cm)", "warning");
@@ -590,6 +646,15 @@
             updateSimMpu(0.90);
             
             showToast("Motion Spike Triggered (>0.45G)", "warning");
+=======
+            updateSimDistance(45);
+            showToast("Proximity Triggered (<80cm)", "warning");
+        }
+
+        function triggerSimulatedMotion() {
+            updateSimMpu(0.55);
+            showToast("Motion Spike Triggered (>0.20G)", "warning");
+>>>>>>> 7469bca (Footfall webpage with just the intrusion alert)
         }
 
         /* ================= SENSOR + SECURITY STATE ================= */
@@ -600,11 +665,15 @@
             const nearObject = validDistance && distance < state.thresholds.distance;
             const moving = Number.isFinite(mpuG) && mpuG > state.thresholds.mpu;
 
+<<<<<<< HEAD
             // Always render the latest measured distance, including while disarmed.
             updateRadarView(validDistance ? distance : null, nearObject);
 
             // Disarming is a hard inhibit: sensor readings continue, detection does not.
             if (!state.isArmed) return;
+=======
+            updateRadarView(state.sensorData.distance, nearObject || moving);
+>>>>>>> 7469bca (Footfall webpage with just the intrusion alert)
 
             if (nearObject && moving) {
                 const now = Date.now();
@@ -615,6 +684,7 @@
             }
         }
 
+<<<<<<< HEAD
         function triggerAlarm(message, source = "ESP32-S3 / Twin") {
             // Protect every alarm entry point, including cloud alert feeds.
             if (!state.isArmed) return;
@@ -624,6 +694,52 @@
             triggerNeoPixelFlash();
             playAlarmChime();
             setSystemStatus("ALARM", message);
+=======
+        let radarResetTimer = null;
+        function updateRadarView(distanceCm, isTargetActive) {
+            const dot = document.getElementById('radarTargetDot');
+            const statusText = document.getElementById('radarStatusText');
+            if (!dot || !statusText) return;
+
+            if (isTargetActive) {
+                const distVal = distanceCm || 45;
+                const pct = Math.max(15, Math.min(80, (distVal / 100) * 80));
+                dot.style.top = `${50 - pct/2}%`;
+                dot.style.left = `${50 + pct/2}%`;
+                dot.style.opacity = '1';
+                statusText.innerText = 'TARGET DETECTED';
+                statusText.className = 'text-[10px] font-mono text-cyber-alert font-bold animate-pulse';
+            } else {
+                dot.style.opacity = '0';
+                statusText.innerText = 'CLEAR';
+                statusText.className = 'text-[10px] font-mono text-cyber-success';
+            }
+        }
+
+        function triggerAlarm(message, source = "ESP32-S3 / Cloud") {
+            state.alertsCount++;
+            document.getElementById('totalAlertsCount').innerText = state.alertsCount;
+
+            triggerNeoPixelFlash();
+            playAlarmChime();
+            setSystemStatus("ALARM", message);
+
+            updateRadarView(45, true);
+            if (radarResetTimer) clearTimeout(radarResetTimer);
+            radarResetTimer = setTimeout(() => {
+                updateRadarView(state.sensorData.distance, state.sensorData.distance < state.thresholds.distance);
+            }, 6000);
+
+            if (state.mode === "AIO_LIVE") {
+                state.sensorData.distance = 45.0;
+                state.sensorData.mpuG = 0.55;
+                setTimeout(() => {
+                    state.sensorData.distance = 150.0;
+                    state.sensorData.mpuG = 0.02;
+                }, 2000);
+            }
+
+>>>>>>> 7469bca (Footfall webpage with just the intrusion alert)
             addLogEntry(source, message, "CRITICAL");
             showToast(`🚨 ${message}`, "alert");
         }
@@ -681,6 +797,7 @@
                 updateSimMpu(0.02);
                
             }
+<<<<<<< HEAD
             showToast("Alarm Reset", "info");
         }
 
@@ -730,6 +847,13 @@
             }
         }
 
+=======
+            updateSimDistance(150);
+            updateSimMpu(0.02);
+            showToast("Alarm Reset to Normal", "info");
+        }
+
+>>>>>>> 7469bca (Footfall webpage with just the intrusion alert)
         /* Real-Time HTML5 Canvas Oscilloscopes */
         function initOscilloscopes() {
             const canvasDist = document.getElementById('chartDistance');
@@ -750,18 +874,15 @@
             });
 
             function render() {
-                // Update History Arrays
                 state.charts.distHistory.push(state.sensorData.distance);
                 state.charts.distHistory.shift();
 
                 state.charts.mpuHistory.push(state.sensorData.mpuG);
                 state.charts.mpuHistory.shift();
 
-                // Draw Distance Canvas Waveform
                 drawChart(canvasDist, state.charts.distHistory, 0, 200, '#00f3ff', state.thresholds.distance);
                 document.getElementById('liveDistLabel').innerText = `${state.sensorData.distance.toFixed(1)} cm`;
 
-                // Draw MPU Canvas Waveform
                 drawChart(canvasMpu, state.charts.mpuHistory, 0, 2.0, '#a855f7', state.thresholds.mpu);
                 document.getElementById('liveMpuLabel').innerText = `${state.sensorData.mpuG.toFixed(2)} G`;
 
@@ -779,14 +900,22 @@
 
             ctx.clearRect(0, 0, w, h);
 
-            // Grid Lines
             ctx.strokeStyle = '#1e293b';
             ctx.lineWidth = 1;
             for (let y = 0; y < h; y += 25) {
                 ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke();
             }
 
+<<<<<<< HEAD
             // Data Path
+=======
+            const threshY = h - ((thresholdVal - minVal) / (maxVal - minVal)) * h;
+            ctx.strokeStyle = '#ff0055';
+            ctx.setLineDash([4, 4]);
+            ctx.beginPath(); ctx.moveTo(0, threshY); ctx.lineTo(w, threshY); ctx.stroke();
+            ctx.setLineDash([]);
+
+>>>>>>> 7469bca (Footfall webpage with just the intrusion alert)
             ctx.strokeStyle = color;
             ctx.lineWidth = 2;
             ctx.beginPath();
@@ -1054,7 +1183,7 @@
             }, 3000);
         }
 
-        /* Uptime Counter */
+        /* System Uptime Counter */
         setInterval(() => {
             state.uptimeSeconds++;
             const hrs = String(Math.floor(state.uptimeSeconds / 3600)).padStart(2, '0');
@@ -1063,7 +1192,7 @@
             document.getElementById('uptimeCounter').innerText = `${hrs}:${mins}:${secs}`;
         }, 1000);
 
-        /* Initial Execution */
+        /* Initialize Page */
         window.addEventListener('DOMContentLoaded', () => {
             initOscilloscopes();
             evaluateSensors();

@@ -1,0 +1,26 @@
+name: footfall-release
+
+on:
+    push:
+        tags: ['footfall-v*']
+
+permissions:
+    contents: write
+
+env:
+    SKETCH_DIR: firmware/intrusion_detection
+
+jobs:
+    build:
+        runs-on: ubuntu-latest
+        steps:
+            - name: Checkout
+              uses: actions/checkout@v4
+            - name: Derive version from tag
+              run:    |
+                    VERSION="${GITHUB_REF_NAME#footfall-v}"
+                    echo "VERSION=$VERSION" >> "$GITHUB_ENV"
+                    echo "#define FW_VERSION \"$VERSION\"" > "$SKETCH_DIR/version.h"
+                    echo "Tag: $GITHUB_REF_NAME   Version: $VERSION"
+                    cat "$SKETCH_DIR/version.h"
+    
