@@ -8,7 +8,7 @@ permissions:
     contents: write
 
 env:
-    SKETCH_DIR: firmware/intrusion_detection
+    SKETCH_DIR: Footfall/firmware/intrusion_detection
 
 jobs:
     build:
